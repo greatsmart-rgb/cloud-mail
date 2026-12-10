@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佳誠電腦系統公司 | Great Smart Computer System Company</title>
+<meta name="description" content="佳誠電腦系統公司成立於1998年，香港一站式IT系統集成商，提供網絡工程、AI解決方案、雲端服務、網絡安全及企業IT支援。">
+<style>
+/* ========== 全域變數 ========== */
+:root{
+  --blue:#0A74DA;
+  --blue-dark:#055AA8;
+  --green:#00C9A7;
+  --green-dark:#00A88A;
+  --navy:#0B1A2E;
+  --navy-light:#132B47;
+  --grey:#F4F7FB;
+  --text:#1E2A3A;
+  --white:#FFFFFF;
+  --shadow:0 12px 40px rgba(10,116,218,.12);
+  --radius:16px;
+  --font:'Inter','Noto Sans TC','Noto Sans SC','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--white);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ========== 動畫 1-15 ========== */
+/* 1. 淡入上升 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+/* 2. 淡入左移 */
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
+/* 3. 淡入右移 */
+@keyframes fadeRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+/* 4. 脈衝光暈 */
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(0,201,167,.4)}50%{box-shadow:0 0 0 18px rgba(0,201,167,0)}}
+/* 5. 旋轉 */
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* 6. 浮動 */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* 7. 打字機光標 */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+/* 8. 漸層位移 */
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+/* 9. 進度條載入 */
+@keyframes loadBar{from{width:0}to{width:100%}}
+/* 10. 數字計數（JS 驅動） */
+/* 11. 懸停上浮 */
+.card-hover{transition:transform .35s ease,box-shadow .35s ease}
+.card-hover:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(10,116,218,.18)}
+/* 12. 輪播滑動 */
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* 13. 粒子閃爍 */
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+/* 14. 聊天窗口彈出 */
+@keyframes chatPop{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* 15. 選單展開 */
+@keyframes menuSlide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+
+/* ========== Header ========== */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(10,116,218,.08);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:44px;height:44px}
+.logo-text{font-weight:800;font-size:1.05rem;color:var(--navy);line-height:1.2}
+.logo-text small{display:block;font-size:.62rem;font-weight:500;color:var(--blue);letter-spacing:.5px}
+nav ul{display:flex;gap:28px}
+nav a{font-size:.9rem;font-weight:600;color:var(--navy-light);position:relative;padding:4px 0}
+nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .3s}
+nav a:hover::after{width:100%}
+.lang-switch{display:flex;gap:4px;background:var(--grey);border-radius:30px;padding:4px}
+.lang-switch button{border:none;background:transparent;padding:6px 12px;border-radius:24px;font-size:.78rem;font-weight:700;color:var(--navy-light);cursor:pointer;transition:.25s;font-family:var(--font)}
+.lang-switch button.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(10,116,218,.35)}
+.mobile-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--navy)}
+
+/* ========== Hero ========== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;background:var(--navy);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80') center/cover;opacity:.28}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,26,46,.92) 0%,rgba(11,26,46,.55) 60%,rgba(10,116,218,.35) 100%)}
+.hero-particles{position:absolute;inset:0;overflow:hidden}
+.hero-particles span{position:absolute;width:3px;height:3px;background:var(--green);border-radius:50%;animation:twinkle 3s infinite}
+.hero-content{position:relative;z-index:2;max-width:780px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,201,167,.15);border:1px solid rgba(0,201,167,.35);color:var(--green);padding:6px 16px;border-radius:30px;font-size:.8rem;font-weight:700;letter-spacing:1px;margin-bottom:22px;animation:fadeUp .8s ease both}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);color:#fff;font-weight:800;line-height:1.18;margin-bottom:20px;animation:fadeUp .9s .1s ease both}
+.hero h1 span{background:linear-gradient(90deg,var(--green),#5EEAD4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:rgba(255,255,255,.82);font-size:1.08rem;max-width:600px;margin-bottom:32px;animation:fadeUp 1s .2s ease both}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;animation:fadeUp 1.1s .3s ease both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:50px;font-weight:700;font-size:.92rem;transition:.3s;cursor:pointer;border:none;font-family:var(--font)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;box-shadow:0 8px 28px rgba(10,116,218,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(10,116,218,.5)}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{display:flex;gap:40px;margin-top:56px;animation:fadeUp 1.2s .4s ease both}
+.hero-stat strong{display:block;font-size:2rem;font-weight:800;color:#fff}
+.hero-stat strong em{font-style:normal;color:var(--green)}
+.hero-stat span{font-size:.82rem;color:rgba(255,255,255,.6);letter-spacing:.5px}
+
+/* ========== Section 通用 ========== */
+section{padding:100px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:2px;color:var(--blue);background:rgba(10,116,218,.08);padding:5px 14px;border-radius:20px;margin-bottom:14px}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;color:var(--navy);margin-bottom:14px}
+.section-head p{color:#5B6B7C;font-size:.98rem}
+
+/* ========== 關於我們 ========== */
+.about{background:var(--grey)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-img img{width:100%;height:420px;object-fit:cover;transition:transform .6s}
+.about-img:hover img{transform:scale(1.04)}
+.about-img .float-card{position:absolute;bottom:20px;left:20px;background:#fff;padding:14px 20px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:floatY 4s ease-in-out infinite}
+.about-img .float-card strong{display:block;font-size:1.3rem;color:var(--blue)}
+.about-img .float-card span{font-size:.75rem;color:#5B6B7C}
+.about-text h3{font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:18px;line-height:1.3}
+.about-text p{color:#5B6B7C;margin-bottom:16px;font-size:.95rem}
+.about-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.about-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;font-weight:600;color:var(--navy-light)}
+.about-list li::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:rgba(0,201,167,.15);color:var(--green-dark);border-radius:50%;font-size:.7rem;font-weight:800;flex-shrink:0;margin-top:2px}
+
+/* ========== 服務 ========== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.service-card{background:#fff;border:1px solid rgba(10,116,218,.08);border-radius:var(--radius);padding:36px 28px;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(10,116,218,.12),rgba(0,201,167,.12));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:22px}
+.service-card h4{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:12px}
+.service-card p{font-size:.88rem;color:#5B6B7C;line-height:1.7}
+.service-card .service-img{margin:-36px -28px 22px;height:170px;overflow:hidden}
+.service-card .service-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.service-card:hover .service-img img{transform:scale(1.06)}
+
+/* ========== 解決方案/能力 ========== */
+.solutions{background:var(--navy);color:#fff}
+.solutions .section-tag{background:rgba(0,201,167,.15);color:var(--green)}
+.solutions .section-head h2{color:#fff}
+.solutions .section-head p{color:rgba(255,255,255,.6)}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.sol-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:32px 24px;transition:.35s}
+.sol-item:hover{background:rgba(255,255,255,.08);border-color:rgba(0,201,167,.3);transform:translateY(-6px)}
+.sol-item .sol-num{font-size:.7rem;font-weight:800;color:var(--green);letter-spacing:2px;margin-bottom:14px}
+.sol-item h4{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:10px}
+.sol-item p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7}
+
+/* ========== 圖片橫向輪播 ========== */
+.marquee-section{padding:60px 0;background:var(--grey);overflow:hidden}
+.marquee{display:flex;width:max-content;animation:marquee 35s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.marquee img{width:260px;height:170px;object-fit:cover;border-radius:12px;margin:0 10px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+
+/* ========== AI 專區 ========== */
+.ai-section{background:linear-gradient(135deg,#0B1A2E 0%,#0F2A45 100%);color:#fff;position:relative;overflow:hidden}
+.ai-section::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(0,201,167,.15),transparent 70%);top:-200px;right:-100px}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.ai-text h3{font-size:1.8rem;font-weight:800;margin-bottom:18px;line-height:1.3}
+.ai-text h3 span{color:var(--green)}
+.ai-text p{color:rgba(255,255,255,.65);font-size:.95rem;margin-bottom:24px}
+.ai-features{display:flex;flex-direction:column;gap:16px}
+.ai-features li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:rgba(255,255,255,.8)}
+.ai-features li::before{content:'◆';color:var(--green);font-size:.6rem;margin-top:6px}
+.ai-visual{position:relative;display:flex;justify-content:center}
+.ai-orb{width:280px;height:280px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--green),var(--blue));display:flex;align-items:center;justify-content:center;animation:spinSlow 12s linear infinite;box-shadow:0 0 80px rgba(0,201,167,.3)}
+.ai-orb-inner{width:240px;height:240px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;animation:spinSlow 12s linear infinite reverse}
+.ai-orb-inner span{font-size:3rem}
+.ai-orb-inner small{font-size:.7rem;color:var(--green);letter-spacing:2px;font-weight:700}
+
+/* ========== 案例 ========== */
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.case-card{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid rgba(10,116,218,.08);transition:.35s}
+.case-card:hover{box-shadow:0 20px 50px rgba(10,116,218,.14);transform:translateY(-6px)}
+.case-card img{width:100%;height:200px;object-fit:cover}
+.case-body{padding:26px 24px}
+.case-body .case-tag{font-size:.7rem;font-weight:800;color:var(--blue);letter-spacing:1px;margin-bottom:8px}
+.case-body h4{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.case-body p{font-size:.85rem;color:#5B6B7C}
+
+/* ========== 支付 ========== */
+.payment{background:var(--grey);padding:70px 0}
+.payment-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.payment-inner p{font-weight:700;color:var(--navy);font-size:.95rem}
+.pay-icons{display:flex;gap:18px;flex-wrap:wrap}
+.pay-icon{background:#fff;border-radius:12px;padding:12px 22px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.06);font-weight:700;font-size:.82rem;color:var(--navy);transition:.3s}
+.pay-icon:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.pay-icon svg{width:24px;height:24px}
+
+/* ========== 聯繫 ========== */
+.contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact-info h3{font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:24px}
+.contact-item{display:flex;gap:14px;margin-bottom:22px;align-items:flex-start}
+.contact-item .ci-icon{width:44px;height:44px;border-radius:12px;background:rgba(10,116,218,.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-item strong{display:block;font-size:.82rem;color:var(--blue);font-weight:700;margin-bottom:3px;letter-spacing:.5px}
+.contact-item span,.contact-item a{font-size:.9rem;color:var(--navy-light);line-height:1.5}
+.contact-item a:hover{color:var(--blue)}
+.contact-form{background:var(--grey);border-radius:var(--radius);padding:40px}
+.contact-form h4{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:22px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--navy-light);margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1px solid rgba(10,116,218,.15);border-radius:10px;font-family:var(--font);font-size:.9rem;outline:none;transition:.25s;background:#fff}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,116,218,.1)}
+.form-group textarea{min-height:110px;resize:vertical}
+
+/* ========== Footer ========== */
+footer{background:var(--navy);color:rgba(255,255,255,.6);padding:60px 0 30px;font-size:.85rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo-text{color:#fff}
+.footer-brand p{margin-top:14px;line-height:1.7;font-size:.82rem}
+.footer-col h5{color:#fff;font-size:.9rem;font-weight:700;margin-bottom:16px}
+.footer-col li{margin-bottom:10px}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem}
+
+/* ========== AI Agent 浮窗 ========== */
+.ai-agent-btn{position:fixed;bottom:28px;right:28px;z-index:2000;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(10,116,218,.4);animation:pulseGlow 2.5s infinite;transition:transform .3s}
+.ai-agent-btn:hover{transform:scale(1.08)}
+.ai-agent-btn svg{width:28px;height:28px;fill:#fff}
+.ai-chat{position:fixed;bottom:100px;right:28px;z-index:2001;width:360px;max-width:calc(100vw - 40px);background:#fff;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;animation:chatPop .35s ease both}
+.ai-chat.open{display:flex}
+.ai-chat-header{background:linear-gradient(135deg,var(--navy),var(--blue-dark));color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px}
+.ai-chat-header .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.ai-chat-header strong{font-size:.9rem;display:block}
+.ai-chat-header small{font-size:.7rem;opacity:.7}
+.ai-chat-close{margin-left:auto;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;opacity:.7}
+.ai-chat-body{padding:18px;height:300px;overflow-y:auto;background:#F8FAFD;display:flex;flex-direction:column;gap:12px}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.84rem;line-height:1.5}
+.ai-msg.bot{background:#fff;border:1px solid rgba(10,116,218,.1);align-self:flex-start;border-bottom-left-radius:4px}
+.ai-msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ai-msg.typing{display:flex;gap:4px;align-items:center}
+.ai-msg.typing span{width:6px;height:6px;background:var(--blue);border-radius:50%;animation:blink 1s infinite}
+.ai-msg.typing span:nth-child(2){animation-delay:.2s}
+.ai-msg.typing span:nth-child(3){animation-delay:.4s}
+.ai-chat-input{display:flex;padding:14px;gap:8px;border-top:1px solid rgba(0,0,0,.06);background:#fff}
+.ai-chat-input input{flex:1;border:1px solid rgba(10,116,218,.15);border-radius:30px;padding:10px 16px;font-family:var(--font);font-size:.84rem;outline:none}
+.ai-chat-input button{background:linear-gradient(135deg,var(--blue),var(--green));border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem}
+
+/* ========== RWD ========== */
+@media(max-width:968px){
+  .about-grid,.ai-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+}
+@media(max-width:768px){
+  nav{display:none;position:absolute;top:74px;left:0;width:100%;background:#fff;padding:20px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08);animation:menuSlide .3s ease}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:16px}
+  .mobile-toggle{display:block}
+  .lang-switch{margin-left:auto;margin-right:12px}
+  .logo-text{font-size:.9rem}
+  .hero h1{font-size:2rem}
+  section{padding:70px 0}
+  .footer-grid{grid-template-columns:1fr}
+  .ai-orb{width:200px;height:200px}.ai-orb-inner{width:170px;height:170px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header id="header">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Great Smart Logo">
+      <!-- ===== 全新設計 Logo：G + S 幾何智能網絡 ===== -->
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0A74DA"/><stop offset="1" stop-color="#00C9A7"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="64" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#00C9A7"/><stop offset="1" stop-color="#0A74DA"/>
+          </linearGradient>
+        </defs>
+        <!-- 外圈網絡節點 -->
+        <circle cx="12" cy="12" r="3" fill="url(#lg2)" opacity=".7"/>
+        <circle cx="52" cy="12" r="3" fill="url(#lg1)" opacity=".7"/>
+        <circle cx="12" cy="52" r="3" fill="url(#lg1)" opacity=".7"/>
+        <circle cx="52" cy="52" r="3" fill="url(#lg2)" opacity=".7"/>
+        <line x1="12" y1="12" x2="32" y2="32" stroke="url(#lg1)" stroke-width="1.5" opacity=".35"/>
+        <line x1="52" y1="12" x2="32" y2="32" stroke="url(#lg2)" stroke-width="1.5" opacity=".35"/>
+        <line x1="12" y1="52" x2="32" y2="32" stroke="url(#lg2)" stroke-width="1.5" opacity=".35"/>
+        <line x1="52" y1="52" x2="32" y2="32" stroke="url(#lg1)" stroke-width="1.5" opacity=".35"/>
+        <!-- G 主體 -->
+        <path d="M32 14C21.5 14 13 22.5 13 33s8.5 19 19 19c7 0 13-3.7 16.3-9.3V33H32" stroke="url(#lg1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- S 智能光點 -->
+        <path d="M42 26c-1.8-2.8-5.2-4-8.5-3.2-4 .9-5.8 4.6-3.8 7.2 2.2 2.8 7.5 2.4 10.2 5 2.4 2.4 1.2 6-2.3 7.2-3.2 1.1-6.8-.3-8.2-3" stroke="#00C9A7" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <circle cx="32" cy="33" r="2.5" fill="#00C9A7"/>
+      </svg>
+      <div class="logo-text">
+        <span data-i18n="logoName">佳誠電腦系統公司</span>
+        <small>Great Smart Computer System Co.</small>
+      </div>
+    </a>
+
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#about" data-i18n="navAbout">關於我們</a></li>
+        <li><a href="#services" data-i18n="navServices">服務</a></li>
+        <li><a href="#solutions" data-i18n="navSolutions">解決方案</a></li>
+        <li><a href="#ai" data-i18n="navAI">AI 專區</a></li>
+        <li><a href="#cases" data-i18n="navCases">案例</a></li>
+        <li><a href="#contact" data-i18n="navContact">聯繫</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang-switch">
+      <button data-lang="zh-Hant" class="active">繁</button>
+      <button data-lang="zh-Hans">簡</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="ja">日</button>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">SINCE 1998 · <span data-i18n="heroBadge">香港一站式 IT 系統集成商</span></div>
+    <h1 data-i18n="heroTitle">驅動企業數碼轉型<br>建構<span>智能互聯</span>未來</h1>
+    <p data-i18n="heroDesc">佳誠電腦系統公司自1998年起服務香港企業，提供網絡工程、系統集成、AI解決方案、雲端服務及網絡安全，是您值得信賴的全面IT夥伴。</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-primary" data-i18n="heroBtn1">探索服務 →</a>
+      <a href="#contact" class="btn btn-outline" data-i18n="heroBtn2">預約諮詢</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>27<em>+</em></strong><span data-i18n="statYears">年行業經驗</span></div>
+      <div class="hero-stat"><strong>500<em>+</em></strong><span data-i18n="statClients">企業客戶</span></div>
+      <div class="hero-stat"><strong>99.9<em>%</em></strong><span data-i18n="statUptime">服務可用性</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 關於我們 ==================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="IT team collaboration">
+        <div class="float-card"><strong>1998</strong><span data-i18n="aboutSince">成立年份</span></div>
+      </div>
+      <div class="about-text reveal delay-1">
+        <div class="section-tag">ABOUT US</div>
+        <h3 data-i18n="aboutTitle">自1998年，與香港企業並肩成長</h3>
+        <p data-i18n="aboutP1">佳誠電腦系統公司（Great Smart Computer System Company）成立於1998年，是香港領先的全面IT系統集成商（SI）。我們深耕本地市場超過四分之一世紀，為各行各業提供端到端的技術解決方案。</p>
+        <p data-i18n="aboutP2">從網絡基礎設施、伺服器管理、雲端遷移，到AI應用與網絡安全，我們以一絲不苟的專業態度，協助企業提升營運效率、降低風險，實現真正的數碼轉型。</p>
+        <ul class="about-list">
+          <li data-i18n="aboutLi1">27年+ 香港市場經驗</li>
+          <li data-i18n="aboutLi2">全方位 SI 系統集成</li>
+          <li data-i18n="aboutLi3">AI 驅動的 IT 運維</li>
+          <li data-i18n="aboutLi4">7×24 技術支援</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 服務 ==================== -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">OUR SERVICES</div>
+      <h2 data-i18n="servicesTitle">全方位 IT 服務</h2>
+      <p data-i18n="servicesDesc">從基礎設施到智能應用，我們提供一站式解決方案，滿足企業每個階段的技術需求。</p>
+    </div>
+    <div class="services-grid">
+      <!-- 1 -->
+      <div class="service-card card-hover reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Server room"></div>
+        <h4 data-i18n="srv1Title">伺服器與數據中心</h4>
+        <p data-i18n="srv1Desc">伺服器採購、安裝、虛擬化、備份與災難恢復，打造高可用性基礎架構。</p>
+      </div>
+      <!-- 2 -->
+      <div class="service-card card-hover reveal delay-1">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?auto=format&fit=crop&w=600&q=80" alt="Network cabling"></div>
+        <h4 data-i18n="srv2Title">網絡工程與佈線</h4>
+        <p data-i18n="srv2Desc">結構化佈線、交換機、路由器、Wi-Fi 6 部署，建構穩定高速的企業網絡。</p>
+      </div>
+      <!-- 3 -->
+      <div class="service-card card-hover reveal delay-2">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" alt="Cybersecurity"></div>
+        <h4 data-i18n="srv3Title">網絡安全</h4>
+        <p data-i18n="srv3Desc">防火牆、端點防護、滲透測試與安全審計，守護企業關鍵數據資產。</p>
+      </div>
+      <!-- 4 -->
+      <div class="service-card card-hover reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Cloud computing"></div>
+        <h4 data-i18n="srv4Title">雲端服務</h4>
+        <p data-i18n="srv4Desc">Microsoft 365、Azure、AWS 雲端遷移與管理，靈活擴展業務能力。</p>
+      </div>
+      <!-- 5 -->
+      <div class="service-card card-hover reveal delay-1">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="AI technology"></div>
+        <h4 data-i18n="srv5Title">AI 與自動化</h4>
+        <p data-i18n="srv5Desc">AI 聊天機器人、流程自動化、智能監控，讓 AI 真正落地企業場景。</p>
+      </div>
+      <!-- 6 -->
+      <div class="service-card card-hover reveal delay-2">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80" alt="IT support"></div>
+        <h4 data-i18n="srv6Title">IT 支援與外判</h4>
+        <p data-i18n="srv6Desc">7×24 技術支援、遠程與上門維護，讓您的團隊專注核心業務。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 解決方案 ==================== -->
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">CAPABILITIES</div>
+      <h2 data-i18n="solTitle">多方位 SI 整合能力</h2>
+      <p data-i18n="solDesc">單一合作夥伴，覆蓋企業 IT 全生命週期。</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-item reveal"><div class="sol-num">01</div><h4 data-i18n="sol1">系統集成</h4><p data-i18n="sol1d">跨平台硬件與軟件整合，無縫對接現有系統。</p></div>
+      <div class="sol-item reveal delay-1"><div class="sol-num">02</div><h4 data-i18n="sol2">網絡架構</h4><p data-i18n="sol2d">SD-WAN、VLAN、QoS 設計與實施。</p></div>
+      <div class="sol-item reveal delay-2"><div class="sol-num">03</div><h4 data-i18n="sol3">數據管理</h4><p data-i18n="sol3d">備份、歸檔、災難恢復與數據合規。</p></div>
+      <div class="sol-item reveal"><div class="sol-num">04</div><h4 data-i18n="sol4">統一通訊</h4><p data-i18n="sol4d">VoIP、視像會議、團隊協作方案。</p></div>
+      <div class="sol-item reveal delay-1"><div class="sol-num">05</div><h4 data-i18n="sol5">AI 運維</h4><p data-i18n="sol5d">AIOps 智能監控與預測性維護。</p></div>
+      <div class="sol-item reveal delay-2"><div class="sol-num">06</div><h4 data-i18n="sol6">項目管理</h4><p data-i18n="sol6d">從規劃到交付的專業 IT 項目管理。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 圖片輪播（額外真實圖片） ==================== -->
+<div class="marquee-section">
+  <div class="marquee">
+    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Tech">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Circuit">
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" alt="Network globe">
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Office">
+    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80" alt="Laptop">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Work">
+    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Server">
+    <img src="https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?auto=format&fit=crop&w=600&q=80" alt="Cable">
+    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="Tech2">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Circuit2">
+  </div>
+</div>
+
+<!-- ==================== AI 專區 ==================== -->
+<section class="ai-section" id="ai">
+  <div class="container">
+    <div class="ai-grid">
+      <div class="ai-text reveal">
+        <div class="section-tag" style="background:rgba(0,201,167,.15);color:var(--green)">AI POWERED</div>
+        <h3 data-i18n="aiTitle">讓 AI 成為您的<br><span>IT 超級助理</span></h3>
+        <p data-i18n="aiDesc">佳誠將 AI Agent 無縫嵌入企業網站與內部系統，以自然語言完成查詢、操作與決策支援，大幅降低使用門檻。</p>
+        <ul class="ai-features">
+          <li data-i18n="aiF1">智能客服 Agent：7×24 自動回應客戶查詢</li>
+          <li data-i18n="aiF2">網頁操作 Agent：一句話完成複雜表單與流程</li>
+          <li data-i18n="aiF3">知識庫整合：企業文件與 FAQ 即時檢索</li>
+          <li data-i18n="aiF4">多語言支援：繁/簡/英/日無縫切換</li>
+        </ul>
+      </div>
+      <div class="ai-visual reveal delay-1">
+        <div class="ai-orb">
+          <div class="ai-orb-inner">
+            <span>🤖</span>
+            <small>AI AGENT</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 案例 ==================== -->
+<section id="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">SUCCESS STORIES</div>
+      <h2 data-i18n="casesTitle">客戶成功案例</h2>
+      <p data-i18n="casesDesc">我們與不同規模的企業攜手，實現可量化的 IT 成效。</p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Office network">
+        <div class="case-body"><div class="case-tag">NETWORK</div><h4 data-i18n="case1">跨國企業網絡重構</h4><p data-i18n="case1d">為金融機構重新設計 SD-WAN 架構，網絡延遲降低 42%。</p></div>
+      </div>
+      <div class="case-card reveal delay-1">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80" alt="IT support">
+        <div class="case-body"><div class="case-tag">MANAGED IT</div><h4 data-i18n="case2">連鎖零售 IT 外判</h4><p data-i18n="case2d">管理 30+ 門店 POS 與網絡，故障回應時間縮短至 15 分鐘。</p></div>
+      </div>
+      <div class="case-card reveal delay-2">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80" alt="AI">
+        <div class="case-body"><div class="case-tag">AI</div><h4 data-i18n="case3">AI 客服導入</h4><p data-i18n="case3d">部署多語言 AI Agent，客服查詢自動處理率達 78%。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 支付 ==================== -->
+<section class="payment">
+  <div class="container payment-inner">
+    <p data-i18n="payTitle">支援多元支付方式</p>
+    <div class="pay-icons">
+      <!-- 八達通 -->
+      <div class="pay-icon">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke="#E60012" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#E60012" stroke-width="1.8"/><path d="M8 8h8M8 16h8" stroke="#E60012" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>八達通</span>
+      </div>
+      <!-- 支付寶 -->
+      <div class="pay-icon">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#1677FF"/><path d="M7 9h10M12 7v10M8 15c2-4 6-4 8-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>支付寶</span>
+      </div>
+      <!-- 微信支付 -->
+      <div class="pay-icon">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" fill="#07C160"/><circle cx="9" cy="10" r="2" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#fff"/><path d="M7 15c1.5 1 3.5 1.5 5 1.5s3.5-.5 5-1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>微信支付</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 聯繫 ==================== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">CONTACT US</div>
+      <h2 data-i18n="contactTitle">與我們聯繫</h2>
+      <p data-i18n="contactDesc">歡迎隨時查詢，我們的團隊將盡快回覆。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3 data-i18n="contactInfoTitle">佳誠電腦系統公司</h3>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><strong data-i18n="labelAddress">地址</strong><span>Room 431, 4/F, Kowloon Bay Ind'l Centre, 15 Wang Hoi Road, Kowloon Bay, Kowloon</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div><strong data-i18n="labelTel">電話</strong><a href="tel:+85228668716">(852) 2866 8716</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📠</div>
+          <div><strong data-i18n="labelFax">傳真</strong><span>(852) 2354 9388</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💬</div>
+          <div><strong>WhatsApp / WeChat</strong><a href="https://wa.me/85293681251">(852) 9368 1251</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🛒</div>
+          <div><strong data-i18n="labelSales">銷售電話</strong><a href="tel:+85281002638">(852) 8100 2638</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><strong>E-mail</strong><a href="mailto:info@greatsmart.com.hk">info@greatsmart.com.hk</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🌐</div>
+          <div><strong>Website</strong><a href="https://www.greatsmart.com.hk" target="_blank" rel="noopener">www.greatsmart.com.hk</a></div>
+        </div>
+      </div>
+      <div class="contact-form reveal delay-1">
+        <h4 data-i18n="formTitle">發送查詢</h4>
+        <form onsubmit="event.preventDefault();alert('Thank you! We will contact you soon.');this.reset();">
+          <div class="form-group"><label data-i18n="formName">姓名</label><input type="text" required></div>
+          <div class="form-group"><label data-i18n="formEmail">電郵</label><input type="email" required></div>
+          <div class="form-group"><label data-i18n="formPhone">電話</label><input type="tel"></div>
+          <div class="form-group"><label data-i18n="formMsg">查詢內容</label><textarea required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="formSubmit">送出查詢</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg viewBox="0 0 64 64" width="40" height="40" fill="none">
+            <defs><linearGradient id="lgf" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#0A74DA"/><stop offset="1" stop-color="#00C9A7"/></linearGradient></defs>
+            <path d="M32 14C21.5 14 13 22.5 13 33s8.5 19 19 19c7 0 13-3.7 16.3-9.3V33H32" stroke="url(#lgf)" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M42 26c-1.8-2.8-5.2-4-8.5-3.2-4 .9-5.8 4.6-3.8 7.2 2.2 2.8 7.5 2.4 10.2 5 2.4 2.4 1.2 6-2.3 7.2-3.2 1.1-6.8-.3-8.2-3" stroke="#00C9A7" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="logo-text">佳誠電腦系統公司<small>Great Smart Computer System Co.</small></div>
+        </div>
+        <p data-i18n="footerAbout">成立於1998年，香港一站式 IT 系統集成商，致力為企業提供可靠、創新、全面的技術解決方案。</p>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerServices">服務</h5>
+        <ul>
+          <li><a href="#services" data-i18n="srv1Title">伺服器與數據中心</a></li>
+          <li><a href="#services" data-i18n="srv2Title">網絡工程與佈線</a></li>
+          <li><a href="#services" data-i18n="srv3Title">網絡安全</a></li>
+          <li><a href="#services" data-i18n="srv4Title">雲端服務</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerCompany">公司</h5>
+        <ul>
+          <li><a href="#about" data-i18n="navAbout">關於我們</a></li>
+          <li><a href="#solutions" data-i18n="navSolutions">解決方案</a></li>
+          <li><a href="#cases" data-i18n="navCases">案例</a></li>
+          <li><a href="#contact" data-i18n="navContact">聯繫</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerContact">聯繫</h5>
+        <ul>
+          <li>(852) 2866 8716</li>
+          <li>info@greatsmart.com.hk</li>
+          <li>Kowloon Bay, HK</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 1998–2026 Great Smart Computer System Company. All rights reserved.</span>
+      <!-- SSL / HTTP→HTTPS 重定向請在伺服器配置（見文末說明） -->
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== AI AGENT 浮窗 ==================== -->
+<button class="ai-agent-btn" id="aiAgentBtn" aria-label="AI Agent">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.58 2 10c0 2.25 1.1 4.28 2.86 5.7L4 22l6.35-3.18C10.88 18.94 11.43 19 12 19c5.52 0 10-3.58 10-8s-4.48-9-10-9z"/></svg>
+</button>
+
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="avatar">GS</div>
+    <div><strong>佳誠 AI 助理</strong><small>Great Smart AI Agent</small></div>
+    <button class="ai-chat-close" id="aiChatClose">×</button>
+  </div>
+  <div class="ai-chat-body" id="aiChatBody">
+    <div class="ai-msg bot">您好！我是佳誠 AI 助理，可以為您介紹我們的服務、解答技術問題，或協助您聯繫團隊。請問有什麼可以幫到您？</div>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="aiInput" placeholder="輸入您的問題..." data-i18n="aiPlaceholder">
+    <button id="aiSend">➤</button>
+  </div>
+</div>
+
+<script>
+/* ========== 語言切換 ========== */
+const translations = {
+  'zh-Hant': {
+    logoName:'佳誠電腦系統公司', navAbout:'關於我們', navServices:'服務', navSolutions:'解決方案', navAI:'AI 專區', navCases:'案例', navContact:'聯繫',
+    heroBadge:'香港一站式 IT 系統集成商', heroTitle:'驅動企業數碼轉型<br>建構<span>智能互聯</span>未來',
+    heroDesc:'佳誠電腦系統公司自1998年起服務香港企業，提供網絡工程、系統集成、AI解決方案、雲端服務及網絡安全，是您值得信賴的全面IT夥伴。',
+    heroBtn1:'探索服務 →', heroBtn2:'預約諮詢', statYears:'年行業經驗', statClients:'企業客戶', statUptime:'服務可用性',
+    aboutSince:'成立年份', aboutTitle:'自1998年，與香港企業並肩成長',
+    aboutP1:'佳誠電腦系統公司成立於1998年，是香港領先的全面IT系統集成商（SI）。我們深耕本地市場超過四分之一世紀，為各行各業提供端到端的技術解決方案。',
+    aboutP2:'從網絡基礎設施、伺服器管理、雲端遷移，到AI應用與網絡安全，我們以一絲不苟的專業態度，協助企業提升營運效率、降低風險，實現真正的數碼轉型。',
+    aboutLi1:'27年+ 香港市場經驗', aboutLi2:'全方位 SI 系統集成', aboutLi3:'AI 驅動的 IT 運維', aboutLi4:'7×24 技術支援',
+    servicesTitle:'全方位 IT 服務', servicesDesc:'從基礎設施到智能應用，我們提供一站式解決方案，滿足企業每個階段的技術需求。',
+    srv1Title:'伺服器與數據中心', srv1Desc:'伺服器採購、安裝、虛擬化、備份與災難恢復，打造高可用性基礎架構。',
+    srv2Title:'網絡工程與佈線', srv2Desc:'結構化佈線、交換機、路由器、Wi-Fi 6 部署，建構穩定高速的企業網絡。',
+    srv3Title:'網絡安全', srv3Desc:'防火牆、端點防護、滲透測試與安全審計，守護企業關鍵數據資產。',
+    srv4Title:'雲端服務', srv4Desc:'Microsoft 365、Azure、AWS 雲端遷移與管理，靈活擴展業務能力。',
+    srv5Title:'AI 與自動化', srv5Desc:'AI 聊天機器人、流程自動化、智能監控，讓 AI 真正落地企業場景。',
+    srv6Title:'IT 支援與外判', srv6Desc:'7×24 技術支援、遠程與上門維護，讓您的團隊專注核心業務。',
+    solTitle:'多方位 SI 整合能力', solDesc:'單一合作夥伴，覆蓋企業 IT 全生命週期。',
+    sol1:'系統集成', sol1d:'跨平台硬件與軟件整合，無縫對接現有系統。', sol2:'網絡架構', sol2d:'SD-WAN、VLAN、QoS 設計與實施。',
+    sol3:'數據管理', sol3d:'備份、歸檔、災難恢復與數據合規。', sol4:'統一通訊', sol4d:'VoIP、視像會議、團隊協作方案。',
+    sol5:'AI 運維', sol5d:'AIOps 智能監控與預測性維護。', sol6:'項目管理', sol6d:'從規劃到交付的專業 IT 項目管理。',
+    aiTitle:'讓 AI 成為您的<br><span>IT 超級助理</span>', aiDesc:'佳誠將 AI Agent 無縫嵌入企業網站與內部系統，以自然語言完成查詢、操作與決策支援，大幅降低使用門檻。',
+    aiF1:'智能客服 Agent：7×24 自動回應客戶查詢', aiF2:'網頁操作 Agent：一句話完成複雜表單與流程',
+    aiF3:'知識庫整合：企業文件與 FAQ 即時檢索', aiF4:'多語言支援：繁/簡/英/日無縫切換',
+    casesTitle:'客戶成功案例', casesDesc:'我們與不同規模的企業攜手，實現可量化的 IT 成效。',
+    case1:'跨國企業網絡重構', case1d:'為金融機構重新設計 SD-WAN 架構，網絡延遲降低 42%。',
+    case2:'連鎖零售 IT 外判', case2d:'管理 30+ 門店 POS 與網絡，故障回應時間縮短至 15 分鐘。',
+    case3:'AI 客服導入', case3d:'部署多語言 AI Agent，客服查詢自動處理率達 78%。',
+    payTitle:'支援多元支付方式', contactTitle:'與我們聯繫', contactDesc:'歡迎隨時查詢，我們的團隊將盡快回覆。',
+    contactInfoTitle:'佳誠電腦系統公司', labelAddress:'地址', labelTel:'電話', labelFax:'傳真', labelSales:'銷售電話',
+    formTitle:'發送查詢', formName:'姓名', formEmail:'電郵', formPhone:'電話', formMsg:'查詢內容', formSubmit:'送出查詢',
+    footerAbout:'成立於1998年，香港一站式 IT 系統集成商，致力為企業提供可靠、創新、全面的技術解決方案。',
+    footerServices:'服務', footerCompany:'公司', footerContact:'聯繫', aiPlaceholder:'輸入您的問題...'
+  },
+  'zh-Hans': {
+    logoName:'佳诚电脑系统公司', navAbout:'关于我们', navServices:'服务', navSolutions:'解决方案', navAI:'AI 专区', navCases:'案例', navContact:'联系',
+    heroBadge:'香港一站式 IT 系统集成商', heroTitle:'驱动企业数码转型<br>建构<span>智能互联</span>未来',
+    heroDesc:'佳诚电脑系统公司自1998年起服务香港企业，提供网络工程、系统集成、AI解决方案、云端服务及网络安全，是您值得信赖的全面IT伙伴。',
+    heroBtn1:'探索服务 →', heroBtn2:'预约咨询', statYears:'年行业经验', statClients:'企业客户', statUptime:'服务可用性',
+    aboutSince:'成立年份', aboutTitle:'自1998年，与香港企业并肩成长',
+    aboutP1:'佳诚电脑系统公司成立于1998年，是香港领先的全面IT系统集成商（SI）。我们深耕本地市场超过四分之一世纪，为各行各业提供端到端的技术解决方案。',
+    aboutP2:'从网络基础设施、服务器管理、云端迁移，到AI应用与网络安全，我们以一丝不苟的专业态度，协助企业提升营运效率、降低风险，实现真正的数码转型。',
+    aboutLi1:'27年+ 香港市场经验', aboutLi2:'全方位 SI 系统集成', aboutLi3:'AI 驱动的 IT 运维', aboutLi4:'7×24 技术支持',
+    servicesTitle:'全方位 IT 服务', servicesDesc:'从基础设施到智能应用，我们提供一站式解决方案，满足企业每个阶段的技术需求。',
+    srv1Title:'服务器与数据中心', srv1Desc:'服务器采购、安装、虚拟化、备份与灾难恢复，打造高可用性基础架构。',
+    srv2Title:'网络工程与布线', srv2Desc:'结构化布线、交换机、路由器、Wi-Fi 6 部署，建构稳定高速的企业网络。',
+    srv3Title:'网络安全', srv3Desc:'防火墙、端点防护、渗透测试与安全审计，守护企业关键数据资产。',
+    srv4Title:'云端服务', srv4Desc:'Microsoft 365、Azure、AWS 云端迁移与管理，灵活扩展业务能力。',
+    srv5Title:'AI 与自动化', srv5Desc:'AI 聊天机器人、流程自动化、智能监控，让 AI 真正落地企业场景。',
+    srv6Title:'IT 支持与外包', srv6Desc:'7×24 技术支持、远程与上门维护，让您的团队专注核心业务。',
+    solTitle:'多方位 SI 整合能力', solDesc:'单一合作伙伴，覆盖企业 IT 全生命周期。',
+    sol1:'系统集成', sol1d:'跨平台硬件与软件整合，无缝对接现有系统。', sol2:'网络架构', sol2d:'SD-WAN、VLAN、QoS 设计与实施。',
+    sol3:'数据管理', sol3d:'备份、归档、灾难恢复与数据合规。', sol4:'统一通讯', sol4d:'VoIP、视频会议、团队协作方案。',
+    sol5:'AI 运维', sol5d:'AIOps 智能监控与预测性维护。', sol6:'项目管理', sol6d:'从规划到交付的专业 IT 项目管理。',
+    aiTitle:'让 AI 成为您的<br><span>IT 超级助理</span>', aiDesc:'佳诚将 AI Agent 无缝嵌入企业网站与内部系统，以自然语言完成查询、操作与决策支持，大幅降低使用门槛。',
+    aiF1:'智能客服 Agent：7×24 自动响应客户查询', aiF2:'网页操作 Agent：一句话完成复杂表单与流程',
+    aiF3:'知识库整合：企业文件与 FAQ 实时检索', aiF4:'多语言支持：繁/简/英/日无缝切换',
+    casesTitle:'客户成功案例', casesDesc:'我们与不同规模的企业携手，实现可量化的 IT 成效。',
+    case1:'跨国企业网络重构', case1d:'为金融机构重新设计 SD-WAN 架构，网络延迟降低 42%。',
+    case2:'连锁零售 IT 外包', case2d:'管理 30+ 门店 POS 与网络，故障响应时间缩短至 15 分钟。',
+    case3:'AI 客服导入', case3d:'部署多语言 AI Agent，客服查询自动处理率达 78%。',
+    payTitle:'支持多元支付方式', contactTitle:'与我们联系', contactDesc:'欢迎随时查询，我们的团队将尽快回复。',
+    contactInfoTitle:'佳诚电脑系统公司', labelAddress:'地址', labelTel:'电话', labelFax:'传真', labelSales:'销售电话',
+    formTitle:'发送查询', formName:'姓名', formEmail:'电邮', formPhone:'电话', formMsg:'查询内容', formSubmit:'送出查询',
+    footerAbout:'成立于1998年，香港一站式 IT 系统集成商，致力为企业提供可靠、创新、全面的技术解决方案。',
+    footerServices:'服务', footerCompany:'公司', footerContact:'联系', aiPlaceholder:'输入您的问题...'
+  },
+  'en': {
+    logoName:'Great Smart', navAbout:'About', navServices:'Services', navSolutions:'Solutions', navAI:'AI', navCases:'Cases', navContact:'Contact',
+    heroBadge:'One-Stop IT System Integrator in Hong Kong', heroTitle:'Driving Digital Transformation<br>Building a <span>Smart Connected</span> Future',
+    heroDesc:'Great Smart Computer System Company has served Hong Kong businesses since 1998, delivering networking, system integration, AI solutions, cloud services and cybersecurity — your trusted full-spectrum IT partner.',
+    heroBtn1:'Explore Services →', heroBtn2:'Book a Consultation', statYears:'Years of Experience', statClients:'Enterprise Clients', statUptime:'Service Uptime',
+    aboutSince:'Founded', aboutTitle:'Growing with Hong Kong Businesses Since 1998',
+    aboutP1:'Great Smart Computer System Company, founded in 1998, is a leading full-spectrum IT system integrator (SI) in Hong Kong. With over a quarter-century of local expertise, we deliver end-to-end technology solutions across industries.',
+    aboutP2:'From network infrastructure, server management and cloud migration to AI applications and cybersecurity, we help enterprises improve efficiency, reduce risk and achieve genuine digital transformation with uncompromising professionalism.',
+    aboutLi1:'27+ Years in Hong Kong', aboutLi2:'Full-Spectrum SI Integration', aboutLi3:'AI-Driven IT Operations', aboutLi4:'7×24 Technical Support',
+    servicesTitle:'Full-Spectrum IT Services', servicesDesc:'From infrastructure to intelligent applications, we provide one-stop solutions for every stage of your business.',
+    srv1Title:'Server & Data Centre', srv1Desc:'Server procurement, installation, virtualization, backup and disaster recovery for high-availability infrastructure.',
+    srv2Title:'Network Engineering & Cabling', srv2Desc:'Structured cabling, switches, routers and Wi-Fi 6 deployment for stable, high-speed enterprise networks.',
+    srv3Title:'Cybersecurity', srv3Desc:'Firewalls, endpoint protection, penetration testing and security audits to safeguard critical data assets.',
+    srv4Title:'Cloud Services', srv4Desc:'Microsoft 365, Azure and AWS migration and management for flexible business scalability.',
+    srv5Title:'AI & Automation', srv5Desc:'AI chatbots, process automation and intelligent monitoring that bring AI into real business scenarios.',
+    srv6Title:'IT Support & Outsourcing', srv6Desc:'7×24 technical support, remote and on-site maintenance so your team can focus on core business.',
+    solTitle:'Multi-Dimensional SI Capabilities', solDesc:'One partner covering the entire IT lifecycle.',
+    sol1:'System Integration', sol1d:'Cross-platform hardware and software integration seamlessly connecting existing systems.', sol2:'Network Architecture', sol2d:'SD-WAN, VLAN and QoS design and implementation.',
+    sol3:'Data Management', sol3d:'Backup, archiving, disaster recovery and data compliance.', sol4:'Unified Communications', sol4d:'VoIP, video conferencing and team collaboration.',
+    sol5:'AI Operations', sol5d:'AIOps intelligent monitoring and predictive maintenance.', sol6:'Project Management', sol6d:'Professional IT project management from planning to delivery.',
+    aiTitle:'Let AI Be Your<br><span>IT Super Assistant</span>', aiDesc:'Great Smart embeds AI Agents seamlessly into enterprise websites and internal systems, enabling natural-language queries, operations and decision support.',
+    aiF1:'AI Customer Service Agent: 7×24 automated responses', aiF2:'Web Operation Agent: complete complex forms with one sentence',
+    aiF3:'Knowledge Base Integration: instant retrieval from documents and FAQs', aiF4:'Multi-language: Traditional/Simplified Chinese, English and Japanese',
+    casesTitle:'Client Success Stories', casesDesc:'We partner with businesses of all sizes to deliver measurable IT outcomes.',
+    case1:'Multinational Network Restructuring', case1d:'Redesigned SD-WAN architecture for a financial institution, reducing latency by 42%.',
+    case2:'Retail Chain IT Outsourcing', case2d:'Managed POS and networks across 30+ stores, cutting response time to 15 minutes.',
+    case3:'AI Customer Service Deployment', case3d:'Deployed multilingual AI Agent achieving 78% automated query resolution.',
+    payTitle:'Multiple Payment Methods Supported', contactTitle:'Contact Us', contactDesc:'Feel free to reach out — our team will respond promptly.',
+    contactInfoTitle:'Great Smart Computer System Company', labelAddress:'Address', labelTel:'Tel', labelFax:'Fax', labelSales:'Sales Hotline',
+    formTitle:'Send Enquiry', formName:'Name', formEmail:'Email', formPhone:'Phone', formMsg:'Message', formSubmit:'Send Enquiry',
+    footerAbout:'Founded in 1998, a one-stop IT system integrator in Hong Kong dedicated to reliable, innovative and comprehensive technology solutions.',
+    footerServices:'Services', footerCompany:'Company', footerContact:'Contact', aiPlaceholder:'Type your question...'
+  },
+  'ja': {
+    logoName:'グレートスマート', navAbout:'会社概要', navServices:'サービス', navSolutions:'ソリューション', navAI:'AI', navCases:'事例', navContact:'お問い合わせ',
+    heroBadge:'香港のワンストップITシステムインテグレーター', heroTitle:'企業のデジタル変革を推進<br><span>スマートで繋がる</span>未来を構築',
+    heroDesc:'グレートスマートコンピューターシステムは1998年より香港企業にサービスを提供。ネットワーク、システム統合、AIソリューション、クラウド、サイバーセキュリティまで、信頼の総合ITパートナーです。',
+    heroBtn1:'サービスを見る →', heroBtn2:'相談を予約', statYears:'年の実績', statClients:'企業クライアント', statUptime:'サービス稼働率',
+    aboutSince:'設立', aboutTitle:'1998年より香港企業と共に成長',
+    aboutP1:'グレートスマートコンピューターシステムは1998年設立の香港を代表する総合ITシステムインテグレーター（SI）です。四半世紀以上にわたり、あらゆる業界にエンドツーエンドの技術ソリューションを提供してきました。',
+    aboutP2:'ネットワークインフラ、サーバー管理、クラウド移行からAIアプリケーション、サイバーセキュリティまで、徹底したプロ意識で企業の効率向上とリスク低減を支援し、真のデジタル変革を実現します。',
+    aboutLi1:'香港市場で27年以上', aboutLi2:'総合SIシステム統合', aboutLi3:'AI駆動のIT運用', aboutLi4:'7×24テクニカルサポート',
+    servicesTitle:'総合ITサービス', servicesDesc:'インフラからインテリジェントアプリケーションまで、あらゆる段階に対応するワンストップソリューション。',
+    srv1Title:'サーバー・データセンター', srv1Desc:'サーバー調達、設置、仮想化、バックアップ、災害復旧まで高可用性インフラを構築。',
+    srv2Title:'ネットワーク構築・配線', srv2Desc:'構造化配線、スイッチ、ルーター、Wi-Fi 6導入で安定高速な企業ネットワークを実現。',
+    srv3Title:'サイバーセキュリティ', srv3Desc:'ファイアウォール、エンドポイント保護、ペネトレーションテスト、セキュリティ監査で重要データを保護。',
+    srv4Title:'クラウドサービス', srv4Desc:'Microsoft 365、Azure、AWSの移行と管理でビジネスの柔軟な拡張を支援。',
+    srv5Title:'AI・自動化', srv5Desc:'AIチャットボット、プロセス自動化、インテリジェント監視でAIを実際のビジネスに導入。',
+    srv6Title:'ITサポート・アウトソーシング', srv6Desc:'7×24テクニカルサポート、リモート・オンサイト保守でコア業務に集中できます。',
+    solTitle:'多面的なSI統合能力', solDesc:'ITライフサイクル全体をカバーするワンパートナー。',
+    sol1:'システム統合', sol1d:'クロスプラットフォームのハードウェアとソフトウェアを統合し、既存システムとシームレスに接続。', sol2:'ネットワークアーキテクチャ', sol2d:'SD-WAN、VLAN、QoSの設計と実装。',
+    sol3:'データ管理', sol3d:'バックアップ、アーカイブ、災害復旧、データコンプライアンス。', sol4:'ユニファイドコミュニケーション', sol4d:'VoIP、ビデオ会議、チームコラボレーション。',
+    sol5:'AI運用', sol5d:'AIOpsインテリジェント監視と予測保守。', sol6:'プロジェクト管理', sol6d:'計画から納品までの専門ITプロジェクト管理。',
+    aiTitle:'AIをあなたの<br><span>ITスーパーアシスタント</span>に', aiDesc:'グレートスマートはAIエージェントを企業サイトや内部システムにシームレスに組み込み、自然言語による照会、操作、意思決定支援を可能にします。',
+    aiF1:'AIカスタマーサービス：7×24自動応答', aiF2:'Web操作エージェント：一文で複雑なフォームを完了',
+    aiF3:'ナレッジベース統合：企業文書とFAQの即時検索', aiF4:'多言語対応：繁体字/簡体字/英語/日本語',
+    casesTitle:'導入事例', casesDesc:'あらゆる規模の企業と協働し、測定可能なIT成果を実現します。',
+    case1:'多国籍企業のネットワーク再構築', case1d:'金融機関向けSD-WANアーキテクチャを再設計し、遅延を42%削減。',
+    case2:'小売チェーンのITアウトソーシング', case2d:'30店舗以上のPOSとネットワークを管理し、障害対応時間を15分に短縮。',
+    case3:'AIカスタマーサービス導入', case3d:'多言語AIエージェントを導入し、問い合わせ自動処理率78%を達成。',
+    payTitle:'各種お支払い方法に対応', contactTitle:'お問い合わせ', contactDesc:'お気軽にご連絡ください。担当者より迅速にご返信いたします。',
+    contactInfoTitle:'グレートスマートコンピューターシステム', labelAddress:'住所', labelTel:'電話', labelFax:'FAX', labelSales:'販売ホットライン',
+    formTitle:'お問い合わせ送信', formName:'お名前', formEmail:'メール', formPhone:'電話', formMsg:'お問い合わせ内容', formSubmit:'送信する',
+    footerAbout:'1998年設立。香港のワンストップITシステムインテグレーターとして、信頼性・革新性・総合力のある技術ソリューションを提供。',
+    footerServices:'サービス', footerCompany:'会社', footerContact:'お問い合わせ', aiPlaceholder:'質問を入力...'
+  }
+};
+
+let currentLang = 'zh-Hant';
+
+function setLanguage(lang){
+  currentLang = lang;
+  const dict = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]!==undefined){
+      if(dict[key].includes('<br>')||dict[key].includes('<span>')){
+        el.innerHTML = dict[key];
+      } else {
+        el.textContent = dict[key];
+      }
+    }
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===lang);
+  });
+}
+
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=> setLanguage(btn.getAttribute('data-lang')));
+});
+
+/* ========== Header Scroll ========== */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ========== Mobile Menu ========== */
+document.getElementById('mobileToggle').addEventListener('click', ()=>{
+  document.getElementById('mainNav').classList.toggle('open');
+});
+document.querySelectorAll('#mainNav a').forEach(a=>{
+  a.addEventListener('click', ()=> document.getElementById('mainNav').classList.remove('open'));
+});
+
+/* ========== Reveal on Scroll ========== */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+/* ========== Particles（Hero 粒子動畫） ========== */
+const pc = document.getElementById('particles');
+for(let i=0;i<40;i++){
+  const s = document.createElement('span');
+  s.style.left = Math.random()*100 + '%';
+  s.style.top = Math.random()*100 + '%';
+  s.style.animationDelay = Math.random()*3 + 's';
+  s.style.animationDuration = (2+Math.random()*3)+'s';
+  pc.appendChild(s);
+}
+
+/* ========== AI Agent Chat（模擬前端 AI，可接真實 API） ========== */
+const aiBtn = document.getElementById('aiAgentBtn');
+const aiChat = document.getElementById('aiChat');
+const aiClose = document.getElementById('aiChatClose');
+const aiBody = document.getElementById('aiChatBody');
+const aiInput = document.getElementById('aiInput');
+const aiSend = document.getElementById('aiSend');
+
+aiBtn.addEventListener('click', ()=>{
+  aiChat.classList.toggle('open');
+  if(aiChat.classList.contains('open')) aiInput.focus();
+});
+aiClose.addEventListener('click', ()=> aiChat.classList.remove('open'));
+
+const aiResponses = {
+  'zh-Hant':{
+    default:'感謝您的查詢！佳誠電腦系統公司提供網絡工程、AI解決方案、雲端服務及網絡安全等全方位IT服務。如需即時協助，請致電 (852) 2866 8716 或 WhatsApp (852) 9368 1251。',
+    price:'我們的服務方案根據企業規模與需求定制。歡迎致電銷售熱線 (852) 8100 2638，或留下您的聯繫方式，團隊將盡快與您聯絡。',
+    ai:'佳誠提供 AI Agent 嵌入、智能客服、流程自動化等方案，讓 AI 真正落地企業場景。您可以在本頁「AI 專區」了解更多，或直接聯繫我們安排演示。',
+    network:'我們提供結構化佈線、SD-WAN、Wi-Fi 6 部署及網絡安全方案，確保企業網絡穩定高速。歡迎預約免費初步諮詢。',
+    contact:'您可以透過以下方式聯繫我們：電話 (852) 2866 8716；WhatsApp/WeChat (852) 9368 1251；電郵 info@greatsmart.com.hk。'
+  },
+  'en':{
+    default:'Thank you for your enquiry! Great Smart provides networking, AI solutions, cloud services and cybersecurity. For immediate assistance, call (852) 2866 8716 or WhatsApp (852) 9368 1251.',
+    price:'Our solutions are tailored to your business size and needs. Call our sales hotline at (852) 8100 2638 or leave your contact details and our team will reach out shortly.',
+    ai:'Great Smart offers AI Agent embedding, intelligent customer service and workflow automation. Visit the AI section on this page or contact us to arrange a demo.',
+    network:'We provide structured cabling, SD-WAN, Wi-Fi 6 deployment and cybersecurity solutions. Book a free initial consultation today.',
+    contact:'Reach us at: Tel (852) 2866 8716; WhatsApp/WeChat (852) 9368 1251; Email info@greatsmart.com.hk.'
+  },
+  'zh-Hans':{
+    default:'感谢您的查询！佳诚电脑系统公司提供网络工程、AI解决方案、云端服务及网络安全等全方位IT服务。如需即时协助，请致电 (852) 2866 8716 或 WhatsApp (852) 9368 1251。',
+    price:'我们的服务方案根据企业规模与需求定制。欢迎致电销售热线 (852) 8100 2638，或留下您的联系方式，团队将尽快与您联络。',
+    ai:'佳诚提供 AI Agent 嵌入、智能客服、流程自动化等方案，让 AI 真正落地企业场景。您可以在本页“AI 专区”了解更多，或直接联系我们安排演示。',
+    network:'我们提供结构化布线、SD-WAN、Wi-Fi 6 部署及网络安全方案，确保企业网络稳定高速。欢迎预约免费初步咨询。',
+    contact:'您可以通过以下方式联系我们：电话 (852) 2866 8716；WhatsApp/WeChat (852) 9368 1251；电邮 info@greatsmart.com.hk。'
+  },
+  'ja':{
+    default:'お問い合わせありがとうございます。グレートスマートはネットワーク、AIソリューション、クラウド、サイバーセキュリティを提供しています。お急ぎの場合は (852) 2866 8716 または WhatsApp (852) 9368 1251 までご連絡ください。',
+    price:'サービスプランは企業規模とニーズに合わせてカスタマイズします。営業ホットライン (852) 8100 2638 までお電話いただくか、ご連絡先をお知らせください。担当者よりご連絡いたします。',
+    ai:'グレートスマートはAIエージェントの組み込み、インテリジェントカスタマーサービス、ワークフロー自動化を提供しています。本ページのAIセクションをご覧いただくか、デモのご予約をお問い合わせください。',
+    network:'構造化配線、SD-WAN、Wi-Fi 6導入、サイバーセキュリティソリューションを提供しています。無料初回相談をご予約ください。',
+    contact:'お問い合わせ：(852) 2866 8716；WhatsApp/WeChat (852) 9368 1251；メール info@greatsmart.com.hk。'
+  }
+};
+
+function addMessage(text, type){
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + type;
+  div.textContent = text;
+  aiBody.appendChild(div);
+  aiBody.scrollTop = aiBody.scrollHeight;
+}
+
+function addTyping(){
+  const div = document.createElement('div');
+  div.className = 'ai-msg bot typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  div.id = 'typingIndicator';
+  aiBody.appendChild(div);
+  aiBody.scrollTop = aiBody.scrollHeight;
+}
+
+function removeTyping(){
+  const t = document.getElementById('typingIndicator');
+  if(t) t.remove();
+}
+
+function getAiReply(msg){
+  const m = msg.toLowerCase();
+  const r = aiResponses[currentLang] || aiResponses['zh-Hant'];
+  if(/價格|price|費用|料金|多少錢/.test(m)) return r.price;
+  if(/ai|人工智慧|人工智能|agent|智能/.test(m)) return r.ai;
+  if(/網絡|network|ネットワーク|wi-fi|佈線/.test(m)) return r.network;
+  if(/聯繫|contact|電話|電話|連絡|whatsapp/.test(m)) return r.contact;
+  return r.default;
+}
+
+aiSend.addEventListener('click', sendAi);
+aiInput.addEventListener('keydown', e=>{ if(e.key==='Enter') sendAi(); });
+
+function sendAi(){
+  const text = aiInput.value.trim();
+  if(!text) return;
+  addMessage(text, 'user');
+  aiInput.value = '';
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addMessage(getAiReply(text), 'bot');
+  }, 900 + Math.random()*600);
+}
+
+/* ========== 數字計數動畫（Hero Stats） ========== */
+const counters = document.querySelectorAll('.hero-stat strong');
+const counterIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      const target = parseInt(el.textContent);
+      let count = 0;
+      const step = Math.ceil(target/60);
+      const timer = setInterval(()=>{
+        count += step;
+        if(count>=target){ count = target; clearInterval(timer); }
+        el.innerHTML = count + (el.innerHTML.includes('<em>')? el.innerHTML.match(/<em>.*<\/em>/)[0] : '');
+      },20);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:.5});
+counters.forEach(c=> counterIO.observe(c));
+
+/* ========== 初始化語言 ========== */
+setLanguage('zh-Hant');
+</script>
+
+<!-- ============================================================
+  SSL 與 HTTP → HTTPS 自動重定向說明（伺服器端配置）
+  ============================================================
+  本網頁程式碼本身不包含 SSL 憑證與重定向邏輯，因為這些必須在伺服器層面設定：
+
+  【Nginx】
+  server {
+    listen 80;
+    server_name greatsmart.com.hk www.greatsmart.com.hk;
+    return 301 https://$host$request_uri;
+  }
+  server {
+    listen 443 ssl http2;
+    server_name greatsmart.com.hk www.greatsmart.com.hk;
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+    # ... 其他 SSL 參數
+  }
+
+  【Apache】
+  <VirtualHost *:80>
+    ServerName greatsmart.com.hk
+    Redirect permanent / https://greatsmart.com.hk/
+  </VirtualHost>
+  <VirtualHost *:443>
+    SSLEngine on
+    SSLCertificateFile /path/to/cert.pem
+    SSLCertificateKeyFile /path/to/privkey.pem
+    # ...
+  </VirtualHost>
+
+  【SSL 憑證】建議使用 Let's Encrypt 免費憑證或向託管商申請。
+  ============================================================ -->
+</body>
+</html>
